@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博朋克：空中战争</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="gameContainer" class="scanlines">
+        <!-- 数字雨背景 -->
+        <div id="matrixRain"></div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 游戏界面 -->
+        <div id="gameUI">
+            <!-- 顶部HUD -->
+            <div class="hud-top holographic-ui">
+                <div class="hud-section">
+                    <div class="hud-label"><i class="fas fa-heartbeat"></i> 生命值</div>
+                    <div class="hud-value">
+                        <div class="health-bar">
+                            <div class="health-fill" id="healthFill"></div>
+                            <span class="health-text" id="healthText">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-section">
+                    <div class="hud-label"><i class="fas fa-bolt"></i> 能量</div>
+                    <div class="hud-value">
+                        <div class="energy-bar">
+                            <div class="energy-fill" id="energyFill"></div>
+                            <span class="energy-text" id="energyText">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-section">
+                    <div class="hud-label"><i class="fas fa-coins"></i> 积分</div>
+                    <div class="hud-value" id="scoreValue">0</div>
+                </div>
+
+                <div class="hud-section">
+                    <div class="hud-label"><i class="fas fa-wave-square"></i> 波次</div>
+                    <div class="hud-value" id="waveValue">1</div>
+                </div>
+            </div>
+
+            <!-- 技能栏 -->
+            <div class="skill-bar holographic-ui">
+                <div class="skill" id="skill1" data-skill="shield">
+                    <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="skill-name">能量护盾</div>
+                    <div class="skill-cooldown" id="cooldown1">就绪</div>
+                </div>
+
+                <div class="skill" id="skill2" data-skill="hack">
+                    <div class="skill-icon"><i class="fas fa-terminal"></i></div>
+                    <div class="skill-name">黑客攻击</div>
+                    <div class="skill-cooldown" id="cooldown2">就绪</div>
+                </div>
+
+                <div class="skill" id="skill3" data-skill="emp">
+                    <div class="skill-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="skill-name">EMP冲击</div>
+                    <div class="skill-cooldown" id="cooldown3">就绪</div>
+                </div>
+
+                <div class="skill" id="skill4" data-skill="multi">
+                    <div class="skill-icon"><i class="fas fa-crosshairs"></i></div>
+                    <div class="skill-name">多重射击</div>
+                    <div class="skill-cooldown" id="cooldown4">就绪</div>
+                </div>
+            </div>
+
+            <!-- 移动端控制 -->
+            <div class="mobile-controls">
+                <div class="cyber-joystick" id="joystick">
+                    <div class="joystick-base"></div>
+                    <div class="joystick-handle" id="joystickHandle"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn shoot-btn" id="shootButton">
+                        <i class="fas fa-fire"></i>
+                        <span>射击</span>
+                    </button>
+
+                    <button class="action-btn skill-btn" id="mobileSkill1">
+                        <i class="fas fa-shield-alt"></i>
+                    </button>
+
+                    <button class="action-btn skill-btn" id="mobileSkill2">
+                        <i class="fas fa-terminal"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 开始界面 -->
+        <div id="startScreen" class="holographic-ui">
+            <div class="title-container">
+                <h1 class="cyber-title">赛博朋克</h1>
+                <h2 class="cyber-subtitle">空中战争</h2>
+                <div class="title-glow"></div>
+            </div>
+
+            <div class="start-content">
+                <div class="control-info">
+                    <h3><i class="fas fa-gamepad"></i> 控制方式</h3>
+                    <div class="control-grid">
+                        <div class="control-item">
+                            <i class="fas fa-arrows-alt"></i>
+                            <span>移动：方向键 / WASD</span>
+                        </div>
+                        <div class="control-item">
+                            <i class="fas fa-space-shuttle"></i>
+                            <span>射击：空格键</span>
+                        </div>
+                        <div class="control-item">
+                            <i class="fas fa-keyboard"></i>
+                            <span>技能：数字键 1-4</span>
+                        </div>
+                        <div class="control-item">
+                            <i class="fas fa-pause"></i>
+                            <span>暂停：ESC键</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <h3><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>在未来的赛博都市中，驾驶你的高科技战机，对抗AI控制的无人机军团。使用技能系统，升级你的装备，生存尽可能多的波次！</p>
+                </div>
+            </div>
+
+            <button id="startButton" class="cyber-button">
+                <span class="button-text">启动系统</span>
+                <div class="button-glow"></div>
+            </button>
+
+            <div class="start-footer">
+                <div class="difficulty-select">
+                    <span>难度：</span>
+                    <select id="difficultySelect">
+                        <option value="easy">简单</option>
+                        <option value="normal" selected>普通</option>
+                        <option value="hard">困难</option>
+                        <option value="cyber">赛博</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pauseScreen" class="holographic-ui" style="display: none;">
+            <h2 class="cyber-title">系统暂停</h2>
+            <div class="pause-stats">
+                <div class="stat-item">
+                    <span>当前积分：</span>
+                    <span id="pauseScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>当前波次：</span>
+                    <span id="pauseWave">1</span>
+                </div>
+                <div class="stat-item">
+                    <span>游戏时间：</span>
+                    <span id="pauseTime">00:00</span>
+                </div>
+            </div>
+
+            <div class="pause-buttons">
+                <button id="resumeButton" class="cyber-button">
+                    <i class="fas fa-play"></i>
+                    <span>继续游戏</span>
+                </button>
+                <button id="upgradeButton" class="cyber-button">
+                    <i class="fas fa-cogs"></i>
+                    <span>升级系统</span>
+                </button>
+                <button id="restartButton" class="cyber-button">
+                    <i class="fas fa-redo"></i>
+                    <span>重新开始</span>
+                </button>
+                <button id="quitButton" class="cyber-button">
+                    <i class="fas fa-power-off"></i>
+                    <span>退出游戏</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="gameOverScreen" class="holographic-ui" style="display: none;">
+            <h2 class="cyber-title">系统崩溃</h2>
+            <div class="gameover-stats">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>最终积分：</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-wave-square"></i>
+                    <span>最高波次：</span>
+                    <span class="stat-value" id="finalWave">1</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>生存时间：</span>
+                    <span class="stat-value" id="finalTime">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-robot"></i>
+                    <span>击毁敌机：</span>
+                    <span class="stat-value" id="finalKills">0</span>
+                </div>
+            </div>
+
+            <div class="gameover-buttons">
+                <button id="gameOverRestart" class="cyber-button">
+                    <i class="fas fa-redo"></i>
+                    <span>重新启动</span>
+                </button>
+                <button id="gameOverUpgrade" class="cyber-button">
+                    <i class="fas fa-cogs"></i>
+                    <span>升级系统</span>
+                </button>
+                <button id="gameOverMenu" class="cyber-button">
+                    <i class="fas fa-home"></i>
+                    <span>返回主菜单</span>
+                </button>
+            </div>
+
+            <div class="gameover-message">
+                <p id="gameOverMessage">系统已重启，准备再次挑战！</p>
+            </div>
+        </div>
+
+        <!-- 升级商店界面 -->
+        <div id="upgradeScreen" class="holographic-ui" style="display: none;">
+            <h2 class="cyber-title">系统升级中心</h2>
+            <div class="upgrade-header">
+                <div class="upgrade-resource">
+                    <i class="fas fa-coins"></i>
+                    <span>可用积分：</span>
+                    <span id="upgradePoints">0</span>
+                </div>
+                <button id="closeUpgrade" class="cyber-button small">
+                    <i class="fas fa-times"></i>
+                    <span>关闭</span>
+                </button>
+            </div>
+
+            <div class="upgrade-grid">
+                <div class="upgrade-category">
+                    <h3><i class="fas fa-rocket"></i> 武器系统</h3>
+                    <div class="upgrade-item" data-upgrade="damage">
+                        <div class="upgrade-info">
+                            <h4>攻击力提升</h4>
+                            <p>增加子弹伤害 20%</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>100 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+
+                    <div class="upgrade-item" data-upgrade="fireRate">
+                        <div class="upgrade-info">
+                            <h4>射速提升</h4>
+                            <p>减少射击间隔 15%</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>150 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+                </div>
+
+                <div class="upgrade-category">
+                    <h3><i class="fas fa-shield-alt"></i> 防御系统</h3>
+                    <div class="upgrade-item" data-upgrade="health">
+                        <div class="upgrade-info">
+                            <h4>生命值提升</h4>
+                            <p>增加最大生命值 25%</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>120 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+
+                    <div class="upgrade-item" data-upgrade="shield">
+                        <div class="upgrade-info">
+                            <h4>护盾容量</h4>
+                            <p>增加能量护盾持续时间</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>200 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+                </div>
+
+                <div class="upgrade-category">
+                    <h3><i class="fas fa-bolt"></i> 技能系统</h3>
+                    <div class="upgrade-item" data-upgrade="cooldown">
+                        <div class="upgrade-info">
+                            <h4>冷却缩减</h4>
+                            <p>减少所有技能冷却时间 10%</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>180 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+
+                    <div class="upgrade-item" data-upgrade="energy">
+                        <div class="upgrade-info">
+                            <h4>能量恢复</h4>
+                            <p>增加能量恢复速度 20%</p>
+                            <div class="upgrade-cost">
+                                <i class="fas fa-coins"></i>
+                                <span>160 积分</span>
+                            </div>
+                        </div>
+                        <button class="upgrade-buy cyber-button small">购买</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 调试信息 -->
+        <div id="debugInfo" style="display: none;">
+            <div>FPS: <span id="fpsCounter">0</span></div>
+            <div>实体数: <span id="entityCount">0</span></div>
+            <div>内存: <span id="memoryUsage">0</span> MB</div>
+        </div>
+    </div>
+
+    <!-- 游戏配置 -->
+    <script src="config/gameConfig.js"></script>
+
+    <!-- 核心模块 -->
+    <script src="js/core/Game.js"></script>
+    <script src="js/core/Renderer.js"></script>
+    <script src="js/core/InputManager.js"></script>
+    <script src="js/core/AudioManager.js"></script>
+
+    <!-- 实体模块 -->
+    <script src="js/entities/Entity.js"></script>
+    <script src="js/entities/Player.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    <script src="js/entities/enemies/FastEnemy.js"></script>
+    <script src="js/entities/enemies/HeavyEnemy.js"></script>
+    <script src="js/entities/enemies/ShooterEnemy.js"></script>
+    <script src="js/entities/Bullet.js"></script>
+    <script src="js/entities/Projectile.js"></script>
+    <script src="js/entities/Particle.js"></script>
+
+    <!-- 系统模块 -->
+    <script src="js/systems/CollisionSystem.js"></script>
+    <script src="js/systems/ParticleSystem.js"></script>
+    <script src="js/systems/SkillSystem.js"></script>
+    <script src="js/systems/UpgradeSystem.js"></script>
+    <script src="js/systems/WaveSystem.js"></script>
+
+    <!-- UI模块 -->
+    <script src="js/ui/HUD.js"></script>
+    <script src="js/ui/Menu.js"></script>
+    <script src="js/ui/SkillBar.js"></script>
+    <script src="js/ui/UpgradeShop.js"></script>
+
+    <!-- 工具模块 -->
+    <script src="js/utils/ObjectPool.js"></script>
+    <script src="js/utils/MathUtils.js"></script>
+    <script src="js/utils/ColorUtils.js"></script>
+
+    <!-- 游戏入口 -->
+    <script src="js/main.js"></script>
+
+    <!-- 数字雨效果 -->
+    <script>
+        // 简单的数字雨效果
+        function createMatrixRain() {
+            const container = document.getElementById('matrixRain');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+
+            for (let i = 0; i < 50; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'matrix-drop';
+                drop.style.left = `${Math.random() * 100}%`;
+                drop.style.animationDelay = `${Math.random() * 5}s`;
+                drop.style.animationDuration = `${1 + Math.random() * 2}s`;
+
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                drop.textContent = text;
+
+                container.appendChild(drop);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', createMatrixRain);
+    </script>
+</body>
+</html>

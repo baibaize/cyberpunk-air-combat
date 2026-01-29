@@ -1,0 +1,6 @@
+<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+  <rect width="50" height="50" fill="#1a1a2e"/>
+  <polygon points="25,5 45,45 5,45" fill="#00ffff" stroke="#00ffff" stroke-width="2"/>
+  <circle cx="25" cy="25" r="10" fill="#0f3460" stroke="#00ffff" stroke-width="1"/>
+  <text x="25" y="30" font-size="8" text-anchor="middle" fill="#00ffff">Player</text>
+</svg>

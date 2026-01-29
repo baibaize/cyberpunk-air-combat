@@ -1,0 +1,876 @@
+/* 赛博朋克主题色 */
+:root {
+    --neon-pink: #ff00ff;
+    --neon-blue: #00ffff;
+    --neon-green: #00ff00;
+    --neon-purple: #9d00ff;
+    --neon-yellow: #ffff00;
+    --dark-bg: #0a0a1a;
+    --darker-bg: #050510;
+    --grid-color: rgba(0, 255, 255, 0.1);
+    --glow-shadow: 0 0 10px, 0 0 20px, 0 0 30px;
+    --text-glow: 0 0 5px currentColor;
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', 'Share Tech Mono', monospace;
+    background-color: var(--darker-bg);
+    color: var(--neon-blue);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* 扫描线效果 */
+.scanlines {
+    position: relative;
+}
+
+.scanlines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 255, 255, 0.03) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+    animation: scanlines 10s linear infinite;
+}
+
+@keyframes scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 8px; }
+}
+
+/* 数字雨效果 */
+#matrixRain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+}
+
+.matrix-drop {
+    position: absolute;
+    color: var(--neon-green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    animation: matrixFall linear infinite;
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+@keyframes matrixFall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* 游戏容器 */
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 游戏画布 */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background: linear-gradient(135deg,
+        rgba(10, 10, 26, 0.9) 0%,
+        rgba(5, 5, 16, 0.95) 100%);
+}
+
+/* 全息投影UI效果 */
+.holographic-ui {
+    background: linear-gradient(135deg,
+        rgba(0, 255, 255, 0.1) 0%,
+        rgba(255, 0, 255, 0.1) 100%);
+    border: 1px solid var(--neon-blue);
+    box-shadow:
+        0 0 15px var(--neon-blue),
+        inset 0 0 15px var(--neon-pink);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.holographic-ui::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg,
+        var(--neon-blue),
+        var(--neon-pink),
+        var(--neon-purple),
+        var(--neon-green));
+    border-radius: 10px;
+    z-index: -1;
+    opacity: 0.5;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+/* 赛博标题样式 */
+.cyber-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--neon-pink);
+    text-shadow:
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 30px var(--neon-pink);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.cyber-subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--neon-blue);
+    text-shadow:
+        0 0 5px var(--neon-blue),
+        0 0 10px var(--neon-blue);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.title-container {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.title-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 150px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 0, 255, 0.3) 0%,
+        transparent 70%
+    );
+    filter: blur(20px);
+    z-index: -1;
+}
+
+/* 赛博按钮样式 */
+.cyber-button {
+    background: linear-gradient(135deg,
+        rgba(0, 255, 255, 0.2) 0%,
+        rgba(255, 0, 255, 0.2) 100%);
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 12px 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-medium);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.cyber-button:hover {
+    background: linear-gradient(135deg,
+        rgba(0, 255, 255, 0.4) 0%,
+        rgba(255, 0, 255, 0.4) 100%);
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 20px var(--neon-blue),
+        0 0 40px var(--neon-pink);
+}
+
+.cyber-button:active {
+    transform: translateY(0);
+}
+
+.cyber-button.small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    min-width: 120px;
+}
+
+.button-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent);
+    transition: left 0.5s;
+}
+
+.cyber-button:hover .button-glow {
+    left: 100%;
+}
+
+/* 开始界面 */
+#startScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 800px;
+    z-index: 20;
+    text-align: center;
+}
+
+.start-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.control-info, .game-info {
+    text-align: left;
+}
+
+.control-info h3, .game-info h3 {
+    color: var(--neon-green);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 4px;
+    border-left: 3px solid var(--neon-blue);
+}
+
+.control-item i {
+    color: var(--neon-pink);
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.game-info p {
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.start-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.difficulty-select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty-select select {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* 游戏界面 */
+#gameUI {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#gameUI > * {
+    pointer-events: auto;
+}
+
+/* HUD样式 */
+.hud-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.hud-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.hud-label {
+    font-size: 0.9rem;
+    color: var(--neon-green);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hud-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--neon-blue);
+    text-shadow: var(--text-glow);
+}
+
+.health-bar, .energy-bar {
+    width: 150px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-blue);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg,
+        var(--neon-green) 0%,
+        var(--neon-yellow) 50%,
+        var(--neon-pink) 100%);
+    transition: width 0.3s ease;
+}
+
+.energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg,
+        var(--neon-blue) 0%,
+        var(--neon-purple) 100%);
+    transition: width 0.3s ease;
+}
+
+.health-text, .energy-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    color: white;
+    text-shadow: 0 0 3px black;
+}
+
+/* 技能栏 */
+.skill-bar {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.skill {
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--neon-blue);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.skill:hover {
+    border-color: var(--neon-pink);
+    background: rgba(255, 0, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.skill.active {
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+.skill.cooldown {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.skill-icon {
+    font-size: 1.8rem;
+    color: var(--neon-blue);
+    margin-bottom: 5px;
+}
+
+.skill-name {
+    font-size: 0.7rem;
+    color: var(--neon-green);
+    text-align: center;
+}
+
+.skill-cooldown {
+    position: absolute;
+    bottom: 5px;
+    font-size: 0.7rem;
+    color: var(--neon-yellow);
+    text-shadow: var(--text-glow);
+}
+
+/* 移动端控制 */
+.mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    display: none; /* 默认隐藏，在移动端显示 */
+}
+
+/* 虚拟摇杆赛博风格 */
+.cyber-joystick {
+    width: 120px;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.joystick-base {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    border-radius: 50%;
+}
+
+.joystick-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg,
+        var(--neon-blue),
+        var(--neon-purple));
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: transform 0.1s;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.shoot-btn {
+    background: rgba(255, 0, 0, 0.3);
+    border-color: #ff4444;
+    color: #ff4444;
+}
+
+.shoot-btn:hover {
+    background: rgba(255, 0, 0, 0.5);
+    box-shadow: 0 0 20px #ff4444;
+}
+
+.skill-btn {
+    background: rgba(0, 255, 255, 0.3);
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+}
+
+.skill-btn:hover {
+    background: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.action-btn span {
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+/* 暂停和游戏结束界面 */
+#pauseScreen, #gameOverScreen, #upgradeScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    z-index: 30;
+}
+
+.pause-stats, .gameover-stats {
+    margin: 30px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid var(--neon-blue);
+}
+
+.stat-item i {
+    color: var(--neon-pink);
+    font-size: 1.2rem;
+}
+
+.stat-value {
+    color: var(--neon-yellow);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-left: auto;
+}
+
+.pause-buttons, .gameover-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* 升级商店 */
+.upgrade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.upgrade-resource {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    color: var(--neon-yellow);
+}
+
+.upgrade-resource i {
+    color: var(--neon-yellow);
+}
+
+.upgrade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.upgrade-category {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.upgrade-category h3 {
+    color: var(--neon-green);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.upgrade-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 4px;
+    border-left: 3px solid var(--neon-purple);
+    transition: all var(--transition-fast);
+}
+
+.upgrade-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.upgrade-info h4 {
+    color: var(--neon-blue);
+    margin-bottom: 5px;
+}
+
+.upgrade-info p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.upgrade-cost {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--neon-yellow);
+    font-size: 0.9rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .cyber-title {
+        font-size: 2rem;
+    }
+
+    .cyber-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .start-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hud-top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hud-section {
+        min-width: 100px;
+    }
+
+    .health-bar, .energy-bar {
+        width: 100px;
+    }
+
+    .skill-bar {
+        bottom: 150px;
+    }
+
+    .skill {
+        width: 60px;
+        height: 60px;
+    }
+
+    .skill-icon {
+        font-size: 1.2rem;
+    }
+
+    .skill-name {
+        font-size: 0.6rem;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .pause-buttons, .gameover-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .upgrade-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .cyber-title {
+        font-size: 1.5rem;
+    }
+
+    .cyber-button {
+        min-width: 140px;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .hud-section {
+        min-width: 80px;
+    }
+
+    .hud-value {
+        font-size: 1.2rem;
+    }
+
+    .skill-bar {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .skill {
+        width: 50px;
+        height: 50px;
+    }
+
+    .cyber-joystick {
+        width: 100px;
+        height: 100px;
+    }
+
+    .action-btn {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+/* 调试信息 */
+#debugInfo {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--neon-green);
+    padding: 10px;
+    border-radius: 4px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    border: 1px solid var(--neon-green);
+    z-index: 100;
+}
+
+#debugInfo div {
+    margin: 2px 0;
+}
